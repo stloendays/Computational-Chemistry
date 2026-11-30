@@ -1,0 +1,1 @@
+inputs_3x3/C0_ref/WAVECAR (ISTART 1 / ICHARG 0)

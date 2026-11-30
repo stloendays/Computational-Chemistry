@@ -1,0 +1,706 @@
+{
+"meta": {
+"stem": "Fig_B_sites",
+"script": "D:\\OneDrive - National University of Singapore\\ComputeChem\\DynSMSI_stage7_first_CH_cleavage_20261015\\report_20261122_B_sites\\make_sites.py",
+"args": [
+"1"
+],
+"python": "D:\\Research\\CatalystForge\\.venv\\Scripts\\python.exe",
+"cwd": "D:\\OneDrive - National University of Singapore\\ComputeChem\\DynSMSI_stage7_first_CH_cleavage_20261015\\report_20261122_B_sites",
+"tweak_version": "1.7",
+"size_mm": [
+250.0,
+92.0
+],
+"palette": [
+"#1b1b1b",
+"#c0392b",
+"#ffffff",
+"#5a6480",
+"#d6d6d6",
+"#6b6f76"
+],
+"style_palette": {
+"INK": "#1b1b1b",
+"MID": "#6b6f76",
+"GRID": "#e4e4e4",
+"FE": "#89aa7b",
+"RU": "#7789b7",
+"OS": "#9daccb",
+"OTHER": "#b3b8c0",
+"RED": "#eb6969",
+"TINT_G": "#e4ecde",
+"TINT_B": "#e3e7f0",
+"PAPER": "#f0eeef",
+"PALE_B": "#c6ccdc",
+"PALE_G": "#cbd7c3",
+"MID_G": "#acbf9f",
+"LINE": "#d6d6d6",
+"DARK_G": "#5e7a52",
+"DARK_B": "#5a6480"
+},
+"cmaps": {}
+},
+"ids": {
+"tw_d68eaea8b80e": {
+"key": "fig/figure",
+"kind": "figure",
+"background": "#ffffff"
+},
+"tw_baf809446449": {
+"key": "fig/text/a",
+"kind": "text",
+"rotation": 0.0,
+"ha": "left",
+"va": "top",
+"fontsize": 9.0,
+"weight": "bold",
+"role": "letter",
+"colors": [
+"#1b1b1b"
+]
+},
+"tw_d32497f654bd": {
+"key": "fig/text/b",
+"kind": "text",
+"rotation": 0.0,
+"ha": "left",
+"va": "top",
+"fontsize": 9.0,
+"weight": "bold",
+"role": "letter",
+"colors": [
+"#1b1b1b"
+]
+},
+"tw_c356eba44a6a": {
+"key": "ax@18,22,140,64/axes",
+"kind": "axes",
+"panel": "a",
+"background": "#ffffff",
+"frame": "full",
+"tickdir": "in",
+"grid": "none",
+"sides": [
+"bottom",
+"left"
+],
+"xlim": [
+-0.75,
+4.45
+],
+"ylim": [
+-0.35,
+1.55
+],
+"xscale": "linear",
+"yscale": "linear",
+"xminor": false,
+"yminor": false,
+"rect_mm": [
+18.0,
+22.0,
+140.0,
+64.0
+],
+"series": [
+{"sid":"scatter/0","kind":"scatter","cols":["x","y"],"rows":[[-0.13,-0.0114366],[0.87,-0.0355268],[1.87,1.27546],[2.87,0.333049]],"edit":[0,1],"fixed":false,"name":"Layer as first relaxed (parent B0)"},
+{"sid":"scatter/1","kind":"scatter","cols":["x","y"],"rows":[[0.13,-0.111542],[3.13,0.499405],[3.13,0.203795]],"edit":[0,1],"fixed":false,"name":"Layer after the 0.5 Å slide (parent B11, used for the NEB)"},
+{"sid":"scatter/2","kind":"scatter","cols":["x","y"],"rows":[[2.13,1.19746]],"edit":[0,1],"fixed":false,"name":"CI-NEB image 4 (unrelaxed)"}
+],
+"xcat": false,
+"colors": [
+"#5a6480",
+"#1b1b1b",
+"#c0392b",
+"#ffffff",
+"#6b6f76",
+"#d6d6d6"
+],
+"box": [
+51.02,
+17.01,
+447.87,
+198.43
+]
+},
+"tw_1d465ce8043d": {
+"key": "ax@18,22,140,64/text/B1  -0.01",
+"kind": "text",
+"rotation": 0.0,
+"ha": "right",
+"va": "center",
+"fontsize": 8.5,
+"weight": "normal",
+"role": "text",
+"colors": [
+"#5a6480"
+]
+},
+"tw_8db774c1524a": {
+"key": "ax@18,22,140,64/text/B2  -0.04",
+"kind": "text",
+"rotation": 0.0,
+"ha": "right",
+"va": "center",
+"fontsize": 8.5,
+"weight": "normal",
+"role": "text",
+"colors": [
+"#5a6480"
+]
+},
+"tw_e2e19f3e0ab1": {
+"key": "ax@18,22,140,64/text/B3  +1.28",
+"kind": "text",
+"rotation": 0.0,
+"ha": "right",
+"va": "center",
+"fontsize": 8.5,
+"weight": "normal",
+"role": "text",
+"colors": [
+"#5a6480"
+]
+},
+"tw_5c6c1c2a8258": {
+"key": "ax@18,22,140,64/text/B4  +0.33",
+"kind": "text",
+"rotation": 0.0,
+"ha": "right",
+"va": "center",
+"fontsize": 8.5,
+"weight": "normal",
+"role": "text",
+"colors": [
+"#5a6480"
+]
+},
+"tw_2ffc3f5309e6": {
+"key": "ax@18,22,140,64/text/B5b  -0.11",
+"kind": "text",
+"rotation": 0.0,
+"ha": "left",
+"va": "center",
+"fontsize": 8.5,
+"weight": "normal",
+"role": "text",
+"colors": [
+"#c0392b"
+]
+},
+"tw_7ac66306c6b2": {
+"key": "ax@18,22,140,64/text/B12 (O41)  +0.50",
+"kind": "text",
+"rotation": 0.0,
+"ha": "left",
+"va": "center",
+"fontsize": 8.5,
+"weight": "normal",
+"role": "text",
+"colors": [
+"#c0392b"
+]
+},
+"tw_82c39b5b25e6": {
+"key": "ax@18,22,140,64/text/B14 (O44)  +0.20",
+"kind": "text",
+"rotation": 0.0,
+"ha": "left",
+"va": "center",
+"fontsize": 8.5,
+"weight": "normal",
+"role": "text",
+"colors": [
+"#c0392b"
+]
+},
+"tw_b33d8442799a": {
+"key": "ax@18,22,140,64/text/image 4  +1.20",
+"kind": "text",
+"rotation": 0.0,
+"ha": "left",
+"va": "center",
+"fontsize": 8.5,
+"weight": "normal",
+"role": "text",
+"colors": [
+"#c0392b"
+]
+},
+"tw_badac0d15f9f": {
+"key": "ax@18,22,140,64/text/E − E(layer/Rh) − E(CH$_4$, g)  (eV)",
+"kind": "axislabel",
+"rotation": 90.0,
+"ha": "center",
+"va": "bottom",
+"fontsize": 10.5,
+"weight": "normal",
+"role": "axislabel",
+"colors": [
+"#1b1b1b"
+]
+},
+"tw_2223e5f8e183_0": {
+"key": "ax@18,22,140,64/xticks",
+"kind": "ticks",
+"member": "CH$_4$* over Ce",
+"group": "tw_2223e5f8e183",
+"axis": "x",
+"side": 1
+},
+"tw_2223e5f8e183_1": {
+"key": "ax@18,22,140,64/xticks",
+"kind": "ticks",
+"member": "CH$_4$* over O",
+"group": "tw_2223e5f8e183",
+"axis": "x",
+"side": 1
+},
+"tw_2223e5f8e183_2": {
+"key": "ax@18,22,140,64/xticks",
+"kind": "ticks",
+"member": "CH$_3$ on Ce + OH",
+"group": "tw_2223e5f8e183",
+"axis": "x",
+"side": 1
+},
+"tw_2223e5f8e183_3": {
+"key": "ax@18,22,140,64/xticks",
+"kind": "ticks",
+"member": "CH$_3$ on O + OH",
+"group": "tw_2223e5f8e183",
+"axis": "x",
+"side": 1
+},
+"tw_2223e5f8e183": {
+"key": "ax@18,22,140,64/xticks",
+"kind": "ticks",
+"fontsize": 9.5,
+"weight": "normal",
+"role": "ticks",
+"axis": "x",
+"side": 1,
+"rotation": 0.0,
+"colors": [
+"#1b1b1b"
+]
+},
+"tw_3c95f407a204_0": {
+"key": "ax@18,22,140,64/yticks",
+"kind": "ticks",
+"member": "−0.25",
+"group": "tw_3c95f407a204",
+"axis": "y",
+"side": 1
+},
+"tw_3c95f407a204_1": {
+"key": "ax@18,22,140,64/yticks",
+"kind": "ticks",
+"member": "0.00",
+"group": "tw_3c95f407a204",
+"axis": "y",
+"side": 1
+},
+"tw_3c95f407a204_2": {
+"key": "ax@18,22,140,64/yticks",
+"kind": "ticks",
+"member": "0.25",
+"group": "tw_3c95f407a204",
+"axis": "y",
+"side": 1
+},
+"tw_3c95f407a204_3": {
+"key": "ax@18,22,140,64/yticks",
+"kind": "ticks",
+"member": "0.50",
+"group": "tw_3c95f407a204",
+"axis": "y",
+"side": 1
+},
+"tw_3c95f407a204_4": {
+"key": "ax@18,22,140,64/yticks",
+"kind": "ticks",
+"member": "0.75",
+"group": "tw_3c95f407a204",
+"axis": "y",
+"side": 1
+},
+"tw_3c95f407a204_5": {
+"key": "ax@18,22,140,64/yticks",
+"kind": "ticks",
+"member": "1.00",
+"group": "tw_3c95f407a204",
+"axis": "y",
+"side": 1
+},
+"tw_3c95f407a204_6": {
+"key": "ax@18,22,140,64/yticks",
+"kind": "ticks",
+"member": "1.25",
+"group": "tw_3c95f407a204",
+"axis": "y",
+"side": 1
+},
+"tw_3c95f407a204_7": {
+"key": "ax@18,22,140,64/yticks",
+"kind": "ticks",
+"member": "1.50",
+"group": "tw_3c95f407a204",
+"axis": "y",
+"side": 1
+},
+"tw_3c95f407a204": {
+"key": "ax@18,22,140,64/yticks",
+"kind": "ticks",
+"fontsize": 9.5,
+"weight": "normal",
+"role": "ticks",
+"axis": "y",
+"side": 1,
+"rotation": 0.0,
+"colors": [
+"#1b1b1b"
+]
+},
+"tw_c7ade884add0_0": {
+"key": "ax@18,22,140,64/legend/0",
+"kind": "legend",
+"member": "Layer as first relaxed (parent B0)",
+"group": "tw_c7ade884add0"
+},
+"tw_c7ade884add0_1": {
+"key": "ax@18,22,140,64/legend/0",
+"kind": "legend",
+"member": "Layer after the 0.5 Å slide (parent B11, used for the NEB)",
+"group": "tw_c7ade884add0"
+},
+"tw_c7ade884add0_2": {
+"key": "ax@18,22,140,64/legend/0",
+"kind": "legend",
+"member": "CI-NEB image 4 (unrelaxed)",
+"group": "tw_c7ade884add0"
+},
+"tw_c7ade884add0": {
+"key": "ax@18,22,140,64/legend/0",
+"kind": "legend",
+"fontsize": 5.4,
+"weight": "bold",
+"role": "legend",
+"frame": false,
+"colors": [
+"#1b1b1b",
+"#5a6480",
+"#c0392b",
+"#ffffff",
+"#d6d6d6"
+]
+},
+"tw_0739a9610041": {
+"key": "ax@18,22,140,64/scatter/0",
+"kind": "scatter",
+"ls": "-",
+"lw_pt": 0.6,
+"name": "Layer as first relaxed (parent B0)",
+"colors": [
+"#5a6480",
+"#1b1b1b"
+]
+},
+"tw_79ce8f111f24": {
+"key": "ax@18,22,140,64/scatter/1",
+"kind": "scatter",
+"ls": "-",
+"lw_pt": 0.6,
+"name": "Layer after the 0.5 Å slide (parent B11, used for the NEB)",
+"colors": [
+"#c0392b",
+"#1b1b1b"
+]
+},
+"tw_46ffcbf8c490": {
+"key": "ax@18,22,140,64/scatter/2",
+"kind": "scatter",
+"ls": "-",
+"lw_pt": 1.2,
+"name": "CI-NEB image 4 (unrelaxed)",
+"colors": [
+"#ffffff",
+"#c0392b"
+]
+},
+"tw_b444b32695b0": {
+"key": "ax@18,22,140,64/line/0",
+"kind": "line",
+"ls": "-",
+"marker": "None",
+"ms": 6.0,
+"lw_pt": 0.6,
+"colors": [
+"#6b6f76"
+]
+},
+"tw_d5a9c620c7bf": {
+"key": "ax@170,8,78,80/axes",
+"kind": "axes",
+"panel": "b",
+"background": "#ffffff",
+"rect_mm": [
+170.0,
+8.0,
+78.0,
+80.0
+],
+"series": [
+{"sid":"line/0","kind":"line","cols":["x","y"],"rows":[[0.0,79.8],[78.0,79.8]],"edit":[0,1],"fixed":false,"name":""},
+{"sid":"line/1","kind":"line","cols":["x","y"],"rows":[[0.0,67.0],[78.0,67.0]],"edit":[0,1],"fixed":false,"name":""},
+{"sid":"line/2","kind":"line","cols":["x","y"],"rows":[[0.0,54.2],[78.0,54.2]],"edit":[0,1],"fixed":false,"name":""},
+{"sid":"line/3","kind":"line","cols":["x","y"],"rows":[[0.0,41.4],[78.0,41.4]],"edit":[0,1],"fixed":false,"name":""},
+{"sid":"line/4","kind":"line","cols":["x","y"],"rows":[[0.0,28.6],[78.0,28.6]],"edit":[0,1],"fixed":false,"name":""}
+],
+"xcat": false,
+"colors": [
+"#d6d6d6",
+"#1b1b1b",
+"#ffffff"
+]
+},
+"tw_f564ceacb714": {
+"key": "ax@170,8,78,80/text/Method",
+"kind": "text",
+"rotation": 0.0,
+"ha": "left",
+"va": "center",
+"fontsize": 9.0,
+"weight": "bold",
+"role": "text",
+"colors": [
+"#1b1b1b"
+]
+},
+"tw_dd76fa728349": {
+"key": "ax@170,8,78,80/text/PBE+U, U$_{eff}$(Ce 4f) 5 eV",
+"kind": "text",
+"rotation": 0.0,
+"ha": "left",
+"va": "center",
+"fontsize": 9.0,
+"weight": "normal",
+"role": "text",
+"colors": [
+"#1b1b1b"
+]
+},
+"tw_826846a99c42": {
+"key": "ax@170,8,78,80/text/ENCUT 450 eV, ISPIN 2",
+"kind": "text",
+"rotation": 0.0,
+"ha": "left",
+"va": "center",
+"fontsize": 9.0,
+"weight": "normal",
+"role": "text",
+"colors": [
+"#1b1b1b"
+]
+},
+"tw_5f39f64861b4": {
+"key": "ax@170,8,78,80/text/Cell",
+"kind": "text",
+"rotation": 0.0,
+"ha": "left",
+"va": "center",
+"fontsize": 9.0,
+"weight": "bold",
+"role": "text",
+"colors": [
+"#1b1b1b"
+]
+},
+"tw_3b8b36d1f275": {
+"key": "ax@170,8,78,80/text/Ce$_4$O$_6$/Rh(111) p(3×3), 51 atoms",
+"kind": "text",
+"rotation": 0.0,
+"ha": "left",
+"va": "center",
+"fontsize": 9.0,
+"weight": "normal",
+"role": "text",
+"colors": [
+"#1b1b1b"
+]
+},
+"tw_91f27348dcc5": {
+"key": "ax@170,8,78,80/text/k 4×4×1, ISMEAR 1 / σ 0.10 eV",
+"kind": "text",
+"rotation": 0.0,
+"ha": "left",
+"va": "center",
+"fontsize": 9.0,
+"weight": "normal",
+"role": "text",
+"colors": [
+"#1b1b1b"
+]
+},
+"tw_761bd03c0594": {
+"key": "ax@170,8,78,80/text/Energy",
+"kind": "text",
+"rotation": 0.0,
+"ha": "left",
+"va": "center",
+"fontsize": 9.0,
+"weight": "bold",
+"role": "text",
+"colors": [
+"#1b1b1b"
+]
+},
+"tw_90b3f4daf36d": {
+"key": "ax@170,8,78,80/text/E$_0$ (σ→0) of the relaxation",
+"kind": "text",
+"rotation": 0.0,
+"ha": "left",
+"va": "center",
+"fontsize": 9.0,
+"weight": "normal",
+"role": "text",
+"colors": [
+"#1b1b1b"
+]
+},
+"tw_6adaedb854dd": {
+"key": "ax@170,8,78,80/text/EDIFFG −0.02 eV/Å",
+"kind": "text",
+"rotation": 0.0,
+"ha": "left",
+"va": "center",
+"fontsize": 9.0,
+"weight": "normal",
+"role": "text",
+"colors": [
+"#1b1b1b"
+]
+},
+"tw_be6f16df3672": {
+"key": "ax@170,8,78,80/text/Reference",
+"kind": "text",
+"rotation": 0.0,
+"ha": "left",
+"va": "center",
+"fontsize": 9.0,
+"weight": "bold",
+"role": "text",
+"colors": [
+"#1b1b1b"
+]
+},
+"tw_7d44dde37349": {
+"key": "ax@170,8,78,80/text/own parent + CH$_4$(g)",
+"kind": "text",
+"rotation": 0.0,
+"ha": "left",
+"va": "center",
+"fontsize": 9.0,
+"weight": "normal",
+"role": "text",
+"colors": [
+"#1b1b1b"
+]
+},
+"tw_d9decfe7e95e": {
+"key": "ax@170,8,78,80/text/B11 is 0.186 eV below B0",
+"kind": "text",
+"rotation": 0.0,
+"ha": "left",
+"va": "center",
+"fontsize": 9.0,
+"weight": "normal",
+"role": "text",
+"colors": [
+"#1b1b1b"
+]
+},
+"tw_ebeeedd0d26a": {
+"key": "ax@170,8,78,80/text/Ce$^{3+}$",
+"kind": "text",
+"rotation": 0.0,
+"ha": "left",
+"va": "center",
+"fontsize": 9.0,
+"weight": "bold",
+"role": "text",
+"colors": [
+"#1b1b1b"
+]
+},
+"tw_36367225d84b": {
+"key": "ax@170,8,78,80/text/4 in every state",
+"kind": "text",
+"rotation": 0.0,
+"ha": "left",
+"va": "center",
+"fontsize": 9.0,
+"weight": "normal",
+"role": "text",
+"colors": [
+"#1b1b1b"
+]
+},
+"tw_82b13d1daa0e": {
+"key": "ax@170,8,78,80/line/0",
+"kind": "line",
+"ls": "-",
+"marker": "None",
+"ms": 6.0,
+"lw_pt": 0.5,
+"colors": [
+"#d6d6d6"
+]
+},
+"tw_adaf52263ab2": {
+"key": "ax@170,8,78,80/line/1",
+"kind": "line",
+"ls": "-",
+"marker": "None",
+"ms": 6.0,
+"lw_pt": 0.5,
+"colors": [
+"#d6d6d6"
+]
+},
+"tw_2d614436ffb7": {
+"key": "ax@170,8,78,80/line/2",
+"kind": "line",
+"ls": "-",
+"marker": "None",
+"ms": 6.0,
+"lw_pt": 0.5,
+"colors": [
+"#d6d6d6"
+]
+},
+"tw_ced4c82b8913": {
+"key": "ax@170,8,78,80/line/3",
+"kind": "line",
+"ls": "-",
+"marker": "None",
+"ms": 6.0,
+"lw_pt": 0.5,
+"colors": [
+"#d6d6d6"
+]
+},
+"tw_f62a2edbb0a7": {
+"key": "ax@170,8,78,80/line/4",
+"kind": "line",
+"ls": "-",
+"marker": "None",
+"ms": 6.0,
+"lw_pt": 0.5,
+"colors": [
+"#d6d6d6"
+]
+}
+}
+}

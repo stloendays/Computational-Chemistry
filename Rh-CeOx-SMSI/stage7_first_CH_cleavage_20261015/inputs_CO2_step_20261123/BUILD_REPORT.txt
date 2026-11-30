@@ -1,0 +1,12 @@
+build_CO2_step_20261123.py (first build)
+B15_Vs_O43_fromB11       Ce4O5Rh36  N= 45  zmin 0.00  vac 18.37  fixed 18  seed inputs_3x3/B11_ref_fromB5b/WAVECAR (ISTART 1 / ICHARG 0) 
+B16_Vi_O44_fromB11       Ce4O5Rh36  N= 45  zmin 0.00  vac 18.37  fixed 18  seed inputs_3x3/B11_ref_fromB5b/WAVECAR (ISTART 1 / ICHARG 0) 
+B17_CO2lin_onB11         CCe4O8Rh36 N= 49  zmin 0.00  vac 15.37  fixed 18  seed inputs_3x3/B11_ref_fromB5b/WAVECAR (ISTART 1 / ICHARG 0) min CO2-slab 3.35
+B18_CO2bent_inVs_O43     CCe4O7Rh36 N= 48  zmin 0.00  vac 16.35  fixed 18  seed inputs_3x3/B11_ref_fromB5b/WAVECAR (ISTART 1 / ICHARG 0) az 30, min C/Ob-slab 2.65; REBUILD on B15 CONTCAR before qsub
+B19_CO_Ce_onB11          CCe4O7Rh36 N= 48  zmin 0.00  vac 15.11  fixed 18  seed inputs_3x3/B11_ref_fromB5b/WAVECAR (ISTART 1 / ICHARG 0) Ce38, min C-other 3.13
+B20_CO3_O43_onB11        CCe4O8Rh36 N= 49  zmin 0.00  vac 16.79  fixed 18  seed inputs_3x3/B11_ref_fromB5b/WAVECAR (ISTART 1 / ICHARG 0) az 120, min C/O-other 2.85 (optional)
+C11_Vt_O40_fromC0        Ce2O2Rh36  N= 40  zmin 0.00  vac 19.77  fixed 18  seed inputs_3x3/C0_ref/WAVECAR (ISTART 1 / ICHARG 0) 
+C12_CO2bent_inVt_O40     CCe2O4Rh36 N= 43  zmin 0.00  vac 15.90  fixed 18  seed inputs_3x3/C0_ref/WAVECAR (ISTART 1 / ICHARG 0) az 240, min C/Ob-slab 3.21; REBUILD on C11 CONTCAR before qsub
+G_CO                     CO         N=  2  zmin 7.60  vac 6.46  fixed  0  seed none (ISTART 0 / ICHARG 2) 
+G_CO2                    CO2        N=  3  zmin 6.42  vac 6.42  fixed  0  seed none (ISTART 0 / ICHARG 2) 
+G_H2                     H2         N=  2  zmin 7.60  vac 6.85  fixed  0  seed none (ISTART 0 / ICHARG 2) 

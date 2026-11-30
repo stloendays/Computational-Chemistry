@@ -154,7 +154,8 @@ SYSTEMS3 = {
 # ordinary NEBs on the new cells: model -> (folder under S, PBS id at submission, IS, FS)
 NEB3 = {'A': ('neb_3x3/A_neb', '1523636', 'A1_CH4_top', 'A2_CH3top_Hfcc'),
         # C: job_neb.pbs = stage A on the images, then the NEB in the same job (supervisor 2026-11-06: no gate)
-        'C': ('neb_3x3/C_neb', '1525352', 'C10_CH4_toC9', 'C9_CH3perimRh_HOp'),
+        # 11-30 user "同意你的方案": NEB C (C10 -> C9) stopped (qdel 1649301 after 5 rounds unconverged), folder archived as
+        # neb_3x3/C_neb_run3_C10C9_1649301; removed here so it is not auto-resumed. Next C step pending the user.
         # 11-11 user "补好并提交": CI-NEB of A from the converged ordinary NEB 1535023 (own WAVECARs, LCLIMB .TRUE.)
         'A_ci': ('neb_3x3/A_cineb', '1539729', 'A1_CH4_top', 'A2_CH3top_Hfcc'),
         # 11-13 CLI takeover: ordinary NEB B5b -> B14 (build_neb.py --pair, IDPP, no stage A, MAGMOM Ce 1)
@@ -166,7 +167,7 @@ NEB3 = {'A': ('neb_3x3/A_neb', '1523636', 'A1_CH4_top', 'A2_CH3top_Hfcc'),
 # D_neb_run2_keyframe_1535025 (11-10). NEB D = D9 -> D11, built with build_neb.py (IDPP) once D11 is accepted.
 NEB_CE3 = {'B': '4', 'B_ci': '4', 'C': '2', 'D': '2 → D11 末态的个数'}
 # 11-12: B13 failed (recombined to CH4); B5b -> B12 needs CH3 migration (dist.pl 8.53 A), NEB B = B5b -> B14 (11-12).
-NEB_NEXT = {'C': ('C10_CH4_toC9', 'C9_CH3perimRh_HOp')}
+NEB_NEXT = {}   # 11-30: C10 -> C9 retired (see NEB3 note); new C pair pending the user
 
 
 def two_stage(name):

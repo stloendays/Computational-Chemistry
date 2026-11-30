@@ -1,0 +1,205 @@
+{
+  "deck": "D:\\OneDrive - National University of Singapore\\ComputeChem\\DynSMSI_stage7_first_CH_cleavage_20261015\\组会_20261123_written\\group_meeting_Junbo_written_20261123.pptx",
+  "slide_count": 37,
+  "finding_count": 22,
+  "flagged_slides": [
+    2,
+    5,
+    6,
+    7,
+    10,
+    11,
+    15,
+    17,
+    18,
+    20,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    33,
+    34,
+    37
+  ],
+  "counts": {
+    "notes_length": 7,
+    "notes_sentences": 3,
+    "parameter_columns": 1,
+    "role_font_range": 9,
+    "table_font_range": 1,
+    "written_register": 1
+  },
+  "findings": [
+    {
+      "slide": 2,
+      "code": "role_font_range",
+      "severity": "warning",
+      "message": "figure-conclusion should use 20–24 pt",
+      "shape_id": 9,
+      "shape_name": "deckkit:figure-conclusion"
+    },
+    {
+      "slide": 5,
+      "code": "written_register",
+      "severity": "warning",
+      "message": "Avoid em dashes and semicolons",
+      "shape_id": 9,
+      "shape_name": "deckkit:table-conclusion",
+      "text": "The current D calculations use p(2×2); p(3×3) is the proposed cell-size check."
+    },
+    {
+      "slide": 6,
+      "code": "parameter_columns",
+      "severity": "warning",
+      "message": "Expected Tag | Relaxation | Final single point | gas-phase reference"
+    },
+    {
+      "slide": 7,
+      "code": "notes_length",
+      "severity": "warning",
+      "message": "English notes have 57 words; expected about 70–150"
+    },
+    {
+      "slide": 7,
+      "code": "notes_sentences",
+      "severity": "warning",
+      "message": "English notes have approximately 3 sentences; expected 4–7"
+    },
+    {
+      "slide": 10,
+      "code": "role_font_range",
+      "severity": "warning",
+      "message": "figure-conclusion should use 20–24 pt",
+      "shape_id": 36,
+      "shape_name": "deckkit:figure-conclusion"
+    },
+    {
+      "slide": 11,
+      "code": "role_font_range",
+      "severity": "warning",
+      "message": "figure-conclusion should use 20–24 pt",
+      "shape_id": 36,
+      "shape_name": "deckkit:figure-conclusion"
+    },
+    {
+      "slide": 15,
+      "code": "role_font_range",
+      "severity": "warning",
+      "message": "figure-conclusion should use 20–24 pt",
+      "shape_id": 26,
+      "shape_name": "deckkit:figure-conclusion"
+    },
+    {
+      "slide": 17,
+      "code": "role_font_range",
+      "severity": "warning",
+      "message": "figure-conclusion should use 20–24 pt",
+      "shape_id": 40,
+      "shape_name": "deckkit:figure-conclusion"
+    },
+    {
+      "slide": 18,
+      "code": "role_font_range",
+      "severity": "warning",
+      "message": "figure-conclusion should use 20–24 pt",
+      "shape_id": 40,
+      "shape_name": "deckkit:figure-conclusion"
+    },
+    {
+      "slide": 20,
+      "code": "notes_length",
+      "severity": "warning",
+      "message": "English notes have 67 words; expected about 70–150"
+    },
+    {
+      "slide": 22,
+      "code": "notes_sentences",
+      "severity": "warning",
+      "message": "English notes have approximately 8 sentences; expected 4–7"
+    },
+    {
+      "slide": 23,
+      "code": "role_font_range",
+      "severity": "warning",
+      "message": "figure-conclusion should use 20–24 pt",
+      "shape_id": 40,
+      "shape_name": "deckkit:figure-conclusion"
+    },
+    {
+      "slide": 24,
+      "code": "role_font_range",
+      "severity": "warning",
+      "message": "figure-conclusion should use 20–24 pt",
+      "shape_id": 40,
+      "shape_name": "deckkit:figure-conclusion"
+    },
+    {
+      "slide": 25,
+      "code": "notes_length",
+      "severity": "warning",
+      "message": "English notes have 54 words; expected about 70–150"
+    },
+    {
+      "slide": 26,
+      "code": "notes_length",
+      "severity": "warning",
+      "message": "English notes have 45 words; expected about 70–150"
+    },
+    {
+      "slide": 27,
+      "code": "role_font_range",
+      "severity": "warning",
+      "message": "figure-conclusion should use 20–24 pt",
+      "shape_id": 32,
+      "shape_name": "deckkit:figure-conclusion"
+    },
+    {
+      "slide": 28,
+      "code": "notes_length",
+      "severity": "warning",
+      "message": "English notes have 69 words; expected about 70–150"
+    },
+    {
+      "slide": 33,
+      "code": "table_font_range",
+      "severity": "warning",
+      "message": "Body cells at 15.75–15.75 pt; expected 12–14",
+      "shape_id": 8,
+      "shape_name": "Table 7"
+    },
+    {
+      "slide": 34,
+      "code": "notes_length",
+      "severity": "warning",
+      "message": "English notes have 64 words; expected about 70–150"
+    },
+    {
+      "slide": 37,
+      "code": "notes_length",
+      "severity": "warning",
+      "message": "English notes have 23 words; expected about 70–150"
+    },
+    {
+      "slide": 37,
+      "code": "notes_sentences",
+      "severity": "warning",
+      "message": "English notes have approximately 1 sentences; expected 4–7"
+    }
+  ],
+  "limitations": [
+    "Overflow and overlap are estimates from font metrics and shape boxes; confirm flagged slides in rendered PNGs.",
+    "On-slide CJK check covers editable text, not pixels inside screenshots.",
+    "Scientific correctness, source support, note translation equivalence, core-data-only plots, real-cell vacuum and structure framing require human review.",
+    "Theme-dependent text uses run/paragraph/layout/master inheritance; unresolvable automatic colours are not classified.",
+    "Some historical slides omit semantic roles. Their concluding sentence, section-label style and subtitle intent need visual review."
+  ],
+  "render": {
+    "status": "ok",
+    "slides": 37,
+    "contact_sheet": "D:\\OneDrive - National University of Singapore\\ComputeChem\\DynSMSI_stage7_first_CH_cleavage_20261015\\组会_20261123_written\\png\\contact_sheet.jpg",
+    "width": 1600
+  }
+}
