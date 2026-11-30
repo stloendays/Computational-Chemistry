@@ -392,3 +392,6 @@ neb_3x3/C_neb 1649301.stdct-mgmt-02 auto_resume_r6_CONTCAR_to_POSCAR (monitor, 2
 2026-11-30T09:01:08 [monitor] hpc project 未返回 CFP04-CF-046 额度，已用 ~/hpc_login.sh 静默刷新 amgr 会话，刷新后正常
 2026-11-30T09:15:46+08:00 [claude] C_neb 1649301: qdel (user 11-30 同意停)；5 轮约 350 步未收敛，目录存为 neb_3x3/C_neb_run3_C10C9_1649301；监控移除 NEB C。已建 inputs_3x3/C13_CH3Ce36_HO38_fromCneb04（像 04 CONTCAR + WAVECAR，ICHARG 0），未提交。
 2026-11-30T10:49:06+08:00 [claude] C13_CH3Ce36_HO38_fromCneb04: 起算改为读 C9 WAVECAR+CHGCAR、ICHARG 1（只读 WAVECAR 的起算 10-26、11-20 两次失败）；像 04 的 WAVECAR 改名保留。仍未提交。
+2026-11-30T14:03:33 [monitor] hpc project 未返回 CFP04-CF-046 额度，已用 ~/hpc_login.sh 静默刷新 amgr 会话，刷新后正常
+2026-11-30T18:07:38+08:00 [claude] C14_CH4_Rh33top_likeA1 1654584: 导师 11-30 "摆放位置参考 Rh 上的 CH4，让 Rh 参与吸附"：C9 板/团簇，CH4 按 A1 姿态放在 Rh33 顶位（Rh-C 3.99 Å），一个上方 H 指向 O38；C9 WAVECAR+CHGCAR，ICHARG 1，只跑 stageB_relax。验收后与 C9 配 NEB。
+2026-11-30T18:07:38+08:00 [claude] neb_3x3/C5img_neb 1654585: 导师 11-30 "少插一个点"：C10 -> C9 用 5 个像（IDPP，build_neb.py --nimages 5），dist.pl 00-06 5.79 Å，像间距 0.965-0.976 Å；INCAR 同 run3 只改 IMAGES 5；01-03 读 C10、04-05 读 C9 的 WAVECAR+CHGCAR（ISTART 1 / ICHARG 1，NBANDS 249），MAGMOM Ce 1；60 ranks（2 节点 ×30），72 h。

@@ -1,0 +1,1 @@
+C14_CH4_Rh33top_likeA1: C9 slab/cluster, CH4 in the A1 pose over Rh33 (Rh-C 3.99 A), rotation 190 deg; C-O38 3.77 A, closest H-O38 3.26 A, C-Ce 3.10 A, closest contact 2.76 A; z_min 0.000

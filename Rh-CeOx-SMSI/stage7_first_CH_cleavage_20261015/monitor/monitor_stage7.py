@@ -150,6 +150,9 @@ SYSTEMS3 = {
     # 11-12 (user "提交 B14"): B13 recombined to CH4. B14 = B12 motif moved under the B5b CH4: CH3 on O43 (C-O 1.43 A),
     # H50 on O45; slab = B5b. dist.pl B5b -> B14 6.30 A (B5b -> B12 9.14 A), C lateral 1.93 A. B5b WAVECAR+CHGCAR, ICHARG 1.
     '3x3/B14_CH3O43_HO45_fromB5b': ('1546187', 'dis'),
+    # 11-30 advisor (via the user, "两条路都试试看"): path 2 = CH4 in the clean-Rh(111) A1 pose over the interface Rh33
+    # of the C9 slab/cluster (build_C14_CH4onRh_likeA1_20261130.py), C9 WAVECAR+CHGCAR, ICHARG 1; NEB C2 = C14 -> C9
+    '3x3/C14_CH4_Rh33top_likeA1': ('1654584', 'ch4'),
 }
 # ordinary NEBs on the new cells: model -> (folder under S, PBS id at submission, IS, FS)
 NEB3 = {'A': ('neb_3x3/A_neb', '1523636', 'A1_CH4_top', 'A2_CH3top_Hfcc'),
@@ -161,13 +164,16 @@ NEB3 = {'A': ('neb_3x3/A_neb', '1523636', 'A1_CH4_top', 'A2_CH3top_Hfcc'),
         # 11-13 CLI takeover: ordinary NEB B5b -> B14 (build_neb.py --pair, IDPP, no stage A, MAGMOM Ce 1)
         'B': ('neb_3x3/B_neb', '1550784', 'B5b_CH4_toB4_fromB2', 'B14_CH3O43_HO45_fromB5b'),
         # 11-20 user "投 B 的 CI-NEB": from the converged ordinary NEB 1580815 (own WAVECARs, ISTART 1 / ICHARG 0, LCLIMB)
-        'B_ci': ('neb_3x3/B_cineb', '1595539', 'B5b_CH4_toB4_fromB2', 'B14_CH3O43_HO45_fromB5b')}
+        'B_ci': ('neb_3x3/B_cineb', '1595539', 'B5b_CH4_toB4_fromB2', 'B14_CH3O43_HO45_fromB5b'),
+        # 11-30 advisor path 1 "少插一个点": C10 -> C9 with 5 images (IDPP, build_neb.py --nimages 5), endpoint
+        # WAVECAR+CHGCAR seeds (01-03 C10, 04-05 C9), INCAR of run 3 with IMAGES 5
+        'C5img': ('neb_3x3/C5img_neb', '1654585', 'C10_CH4_toC9', 'C9_CH3perimRh_HOp')}
 # 11-12 user "D的普通neb就不用跑了": NEB D 1539734 (D9 -> D11) qdel'd after 2 ionic steps; no NEB for D.
 # D: runs 1526950 (IDPP) and 1535025 (hand-built keyframes) used the D7 FS -> archived as neb_3x3/D_neb_run1_1526950 and
 # D_neb_run2_keyframe_1535025 (11-10). NEB D = D9 -> D11, built with build_neb.py (IDPP) once D11 is accepted.
-NEB_CE3 = {'B': '4', 'B_ci': '4', 'C': '2', 'D': '2 → D11 末态的个数'}
+NEB_CE3 = {'B': '4', 'B_ci': '4', 'C': '2', 'C5img': '2', 'C2': '2', 'D': '2 → D11 末态的个数'}
 # 11-12: B13 failed (recombined to CH4); B5b -> B12 needs CH3 migration (dist.pl 8.53 A), NEB B = B5b -> B14 (11-12).
-NEB_NEXT = {}   # 11-30: C10 -> C9 retired (see NEB3 note); new C pair pending the user
+NEB_NEXT = {'C2': ('C14_CH4_Rh33top_likeA1', 'C9_CH3perimRh_HOp')}   # 11-30 advisor path 2: build once C14 is accepted (dist.pl first)
 
 
 def two_stage(name):
@@ -1000,6 +1006,12 @@ def run(state):
     return qq, al
 
 
+def n_images(d):
+    """IMAGES of the NEB in folder d (2026-11-30: advisor's 5-image C band; all earlier bands have 6)."""
+    m = re.search(r'^IMAGES\s*=\s*(\d+)', read(os.path.join(d, 'INCAR')) or '', re.M)
+    return int(m.group(1)) if m else 6
+
+
 def neb_resume(m, d, st, o, nstep):
     """2026-11-09 (user: CLI takeover must resume automatically, no permission limits): an ordinary NEB that ended
     unconverged without a hard VASP error is resumed in place: every image's CONTCAR -> POSCAR (POSCAR, CONTCAR,
@@ -1020,7 +1032,7 @@ def neb_resume(m, d, st, o, nstep):
         why.append('本次没有走出 NEB 离子步')
     if QUOTA_BLOCK:
         why.append('配额超限')
-    imgs = ['%02d' % k for k in range(1, 7)]
+    imgs = ['%02d' % k for k in range(1, n_images(d) + 1)]
     if any(not os.path.exists(os.path.join(d, i, 'CONTCAR')) or os.path.getsize(os.path.join(d, i, 'CONTCAR')) == 0
            for i in imgs):
         why.append('有像缺 CONTCAR')
@@ -1042,7 +1054,7 @@ def neb_resume(m, d, st, o, nstep):
     reseed = ''
     if os.path.exists(flag):
         ini, fin = NEB3[m][2], NEB3[m][3]
-        src = {i: os.path.join(IN3, ini if int(i) <= 3 else fin) for i in imgs}
+        src = {i: os.path.join(IN3, ini if int(i) <= (len(imgs) + 1) // 2 else fin) for i in imgs}
         nb = set()
         for e in (ini, fin):
             mm = re.search(r'NBANDS=\s*(\d+)', sh("grep -m1 'NBANDS=' OUTCAR", cwd=os.path.join(IN3, e))[1])
@@ -1127,7 +1139,7 @@ def neb_report(state, jobs):
             if st.get('E00') is None:
                 st['E00'] = e_sigma0(read(os.path.join(d, '00', 'OUTCAR')))
             rel_e, mags, nstep = [], [], 0
-            for k in range(1, 7):
+            for k in range(1, n_images(d) + 1):
                 f = os.path.join(d, '%02d' % k, 'OSZICAR')
                 ions = osz(f)[0] if os.path.exists(f) else []
                 nstep = max(nstep, len(ions))
@@ -1159,7 +1171,7 @@ def neb_report(state, jobs):
                 # final electronic state of every image (supervisor 2026-11-06: only the final result has to be
                 # consistent; intermediate spin states are not checked)
                 ce3, chm = [], []
-                for k in range(1, 7):
+                for k in range(1, n_images(d) + 1):
                     sym = readpos(os.path.join(d, '%02d' % k, 'POSCAR'))[0]
                     mom = moments(outcar_tail(os.path.join(d, '%02d' % k, 'OUTCAR')), sym)
                     ce3.append(ce_summary(sym, mom)[0].replace('Ce³⁺ ', '') if mom else '—')
