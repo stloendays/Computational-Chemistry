@@ -16,7 +16,7 @@ jobs:
     timeout-minutes: 10
     environment: VANDA_GATE_KEY_B64
     steps:
-      - name: Verify relay and read PBS
+      - name: Query PBS and seal private Stage 7 snapshot
         shell: bash
         env:
           RELAY: ${{ secrets.VANDA_RELAY_HOST }}
@@ -49,10 +49,41 @@ jobs:
               ServerAliveCountMax 3
           EOF
           unset RELAY
-          # Only query the connected account. Keep all command output off the public log.
-          cmd='command -v qstat >/dev/null || exit 42; qstat -u "$(id -un)" >/dev/null || exit 43; printf "%s\n" PBS_READ_OK'
+          # Fixed read-only command. No caller-supplied arguments, repository checkout or data uploads.
+          cmd=$(cat <<'VD_REMOTE'
+          set -eu
+          me=$(id -un)
+          command -v qstat >/dev/null || exit 42
+          printf 'VD1-PBS\n'
+          date -u '+%Y-%m-%dT%H:%M:%SZ'
+          qstat -u "$me" || exit 43
+          printf '\nVD1-PBS-END\n'
+          dir="/scratch/$me/Dynamic_SMSI_stage7_first_CH_cleavage_20261015/monitor"
+          # A missing report is independent of a valid PBS query.
+          piece() {
+            printf 'VD1-%s\n' "$1"
+            if [ -f "$2" ] && [ -r "$2" ] && [ ! -L "$2" ]; then
+              before=$(stat -c '%y:%s' "$2" 2>/dev/null || :)
+              stamp=$(stat -c %Y "$2" 2>/dev/null || :)
+              printf '%s\n' "$stamp"
+              if [ "$1" = HUB ]; then
+                head -c 262144 "$2" | sed -n '/^===HUB===$/,/^===FLAGS===$/p' | head -c 98304 || :
+              else
+                head -c 16384 "$2" || :
+              fi
+              after=$(stat -c '%y:%s' "$2" 2>/dev/null || :)
+              if [ -n "$before" ] && [ "$before" = "$after" ]; then printf '\nVD1-STABLE'; fi
+            fi
+            printf '\nVD1-%s-END\n' "$1"
+          }
+          piece STATUS "$dir/status_latest.md"
+          piece HUB "$dir/server/last_run.txt"
+          printf 'VD1-FINISHED\n'
+          VD_REMOTE
+          )
           rc=0
           timeout -k 10s 360s ssh -v -E "$work/client" -n -T -F "$work/config" vanda "$cmd" >"$work/out" 2>"$work/err" || rc=$?
+          rm -f -- "$work/identity" "$work/config" "$work/hosts"
           if grep -q 'Authenticated to ' "$work/client"; then echo 'First hop authenticated.'
           elif grep -qi 'connection established' "$work/client"; then echo 'First hop accepted TCP only.'
           else echo 'First hop did not connect.'; fi
@@ -69,5 +100,82 @@ jobs:
             echo "::error::$reason (exit $rc)"
             exit 1
           fi
-          grep -qx PBS_READ_OK "$work/out" || { echo "::error::Missing PBS confirmation"; exit 1; }
-          echo 'Authenticated read-only PBS check passed.'
+          cat >"$work/pub" <<'VD_PUB'
+          -----BEGIN PUBLIC KEY-----
+          MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAuSBjWBkxVBCbZ0ZZo+VG
+          kqJkxIbKoIe6QhycquHOxgHYS36bTas2rVy1qMlCstgCdDE40LD5IP6TIGDuZn2y
+          TiDtGD3BHqKTPnPFKERRpZaDx9JGj4Oiut8i4AC7LseWHaoFF5cYfxJ2u7Jx0EDS
+          hQ/E4Tk6ZYPb4NWicLj0Ay494fyKEhw4EuO+z2TNCtwtJsvRjqDm2WkZnQjjdqGA
+          /zf59SlhuMe7FjiLUBjjZ4e1djtzLEECByo1isscRF1/SA9OtebB7BrROcQiNtL+
+          RVDxK3BXwF5aIC87fZgNy5AXXdMLlM4wkk1tH/vi5VMi2HuT4wVdKx4emuwNe6hG
+          gSBLLp+PN9b3hSaVRTQuz+nNdjFCyynEG0wWc/3pnxGeiGLObtdVm2G4S8eULxGA
+          tRPSw4U9YtC7TPJSynhHLFr8AdLouib8aBNao7aZ83xyOSZxRHnpKaM5TB4Gi+cc
+          C93RXnXh3V9J/bkxxdeg8IhAM2kKKyAS6n96XAa3Q5AhAgMBAAE=
+          -----END PUBLIC KEY-----
+          VD_PUB
+          cat >"$work/seal.js" <<'VD_NODE'
+          // Use only the runner's built-in crypto. Never print raw input or SSH diagnostics.
+          const fs = require('node:fs');
+          const crypto = require('node:crypto');
+          function parse(text) {
+            const str = '\n' + text.replace(/\r\n/g, '\n');
+            if (!str.includes('\nVD1-FINISHED\n')) throw new Error();
+            function section(key) {
+              const a = '\nVD1-' + key + '\n', b = '\nVD1-' + key + '-END\n';
+              const start = str.indexOf(a);
+              const end = str.indexOf(b, start+a.length);
+              if (start < 0 || end < 0 || start !== str.lastIndexOf(a) || end !== str.lastIndexOf(b)) throw new Error();
+              return str.slice(start+a.length, end);
+            }
+            function optional(key) {
+              try {
+                const result = /^(\d{9,11})\n([\s\S]*)\nVD1-STABLE$/.exec(section(key));
+                if (result && result[2].trim()) return [new Date(Number(result[1])*1000).toISOString(), result[2].trim()];
+              } catch {}
+              return [null, ''];
+            }
+            const pbsOut = section('PBS');
+            const sampled_at = pbsOut.split('\n')[0];
+            if (!/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/.test(sampled_at) || !Number.isFinite(Date.parse(sampled_at))) throw new Error();
+            if (Math.abs(Date.now()-Date.parse(sampled_at)) > 15*60*1000) throw new Error();
+            const pbs = pbsOut.slice(sampled_at.length).trim();
+            const [report_mtime, report] = optional('STATUS');
+            let [hub_mtime, txt] = optional('HUB');
+            let hub = null;
+            try {
+              const match = /^===HUB===\s*([\s\S]+?)\s*===FLAGS===$/.exec(txt);
+              const src = JSON.parse(match[1]);
+              const strings = val => Array.isArray(val) ? val.filter(x=>typeof x==='string').slice(0,80).map(s=>s.slice(0,600)) : [];
+              const notes = strings(src.notes), attention = strings(src.attention);
+              const data = {headline: String(src.headline || '').slice(0,300), notes, attention};
+              if (Array.isArray(src.table?.cols) && Array.isArray(src.table?.rows)) {
+                data.table = {cols:strings(src.table.cols),rows:src.table.rows.filter(Array.isArray).slice(0,60).map(row=>row.slice(0,20).map(c=>String(c??'').slice(0,160)))};
+              }
+              if (data.headline || notes.length || attention.length || data.table?.rows.length) hub=data;
+            } catch {}
+            if (!hub) hub_mtime=null;
+            const doc = {version:1, sampled_at, run_id:process.env.GITHUB_RUN_ID, attempt:process.env.GITHUB_RUN_ATTEMPT, pbs, report_mtime, report, hub_mtime, hub};
+            const bytes = () => Buffer.from(JSON.stringify(doc));
+            // Keep one complete record, small enough for a log line. Do not truncate the live queue.
+            if (bytes().length > 38000 && hub) delete hub.table;
+            if (bytes().length > 38000) { doc.report = ''; doc.report_mtime = null; }
+            if (bytes().length > 38000) { doc.hub = null; doc.hub_mtime = null; }
+            if (bytes().length > 38000) throw new Error();
+            return bytes();
+          }
+          try {
+            const clear = parse(fs.readFileSync(process.argv[2], 'utf8'));
+            const pub = fs.readFileSync(process.argv[3]);
+            const session = crypto.randomBytes(32);
+            const wrapped = crypto.publicEncrypt({key:pub,oaepHash:'sha256',padding:crypto.constants.RSA_PKCS1_OAEP_PADDING}, session);
+            const iv = crypto.randomBytes(12), enc = crypto.createCipheriv('aes-256-gcm', session, iv);
+            const data = Buffer.concat([enc.update(clear),enc.final(),enc.getAuthTag()]);
+            const record = 'VD1.'+[wrapped,iv,data].map(b=>b.toString('base64url')).join('.');
+            console.log(record);
+          } catch {
+            console.error('::error::Could not verify and seal the status report');
+            process.exitCode=1;
+          }
+          VD_NODE
+          node "$work/seal.js" "$work/out" "$work/pub"
+          echo 'Read-only PBS snapshot sealed.'
