@@ -1,0 +1,89 @@
+name: Vanda read-only status
+on:
+  push:
+    branches: [codex/vanda-status]
+    paths: [.github/workflows/vanda-status.yml, tools/vanda-status/recipient.pem]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: vanda-status
+  cancel-in-progress: false
+jobs:
+  status:
+    if: github.repository == 'stloendays/Computational-Chemistry' && github.actor == github.repository_owner && github.triggering_actor == github.repository_owner && github.ref == 'refs/heads/codex/vanda-status'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: VANDA_GATE_KEY_B64
+    steps:
+      - name: Validate the public report recipient at this commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api -H 'Accept: application/vnd.github.raw+json' \
+            "repos/$GITHUB_REPOSITORY/contents/tools/vanda-status/recipient.pem?ref=$GITHUB_SHA" >"$RUNNER_TEMP/recipient.pem"
+          openssl x509 -in "$RUNNER_TEMP/recipient.pem" -checkend 1200 -noout
+      - name: Query own PBS queue through the pinned SSH host
+        env:
+          GATE: ${{ secrets.VANDA_GATE_KEY_B64 }}
+          RELAY: ${{ secrets.VANDA_RELAY_HOST }}
+        run: |
+          set -euo pipefail
+          umask 077
+          dir=$(mktemp -d)
+          trap 'rm -rf -- "$dir"' EXIT
+          [[ -n "$GATE" && "$RELAY" =~ ^[a-zA-Z0-9][a-zA-Z0-9.-]*$ ]] || { echo '::error::Relay configuration missing or invalid'; exit 1; }
+          printf '%s' "$GATE" | tr -d ' \r\n' | base64 -d > "$dir/key"
+          unset GATE
+          printf 'vanda-gate ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINisKMYS44D2JChDs+NfvPxDBfunLT/ehNgQD4dqiXvR\n' >"$dir/hosts"
+          cat >"$dir/config" <<EOF
+          Host vanda
+              HostName $RELAY
+              User cloud
+              HostKeyAlias vanda-gate
+              UserKnownHostsFile $dir/hosts
+              GlobalKnownHostsFile /dev/null
+              StrictHostKeyChecking yes
+              UpdateHostKeys no
+              IdentityFile $dir/key
+              IdentitiesOnly yes
+              BatchMode yes
+              ForwardAgent no
+              ClearAllForwardings yes
+              ConnectTimeout 45
+              ServerAliveInterval 45
+              ServerAliveCountMax 4
+          EOF
+          unset RELAY
+          cmd='me=$(id -un) || exit 30
+          command -v qstat >/dev/null || exit 31
+          printf "PBS-START\\n"
+          date -u "+%Y-%m-%dT%H:%M:%SZ" || exit 32
+          printf "%s\\n" "$me"
+          qstat -u "$me" || exit 33
+          printf "PBS-END\\n"'
+          for attempt in 1 2; do
+            rc=0
+            timeout -k 10s 360s ssh -T -F "$dir/config" vanda "$cmd" </dev/null >"$dir/report" 2>"$dir/err" || rc=$?
+            if (( rc == 0 )); then break; fi
+            if grep -Eqi 'host key verification failed|host identification has changed' "$dir/err"; then
+              echo '::error::SSH host identity mismatch'; exit 1
+            elif grep -Eqi 'Permission denied|invalid format|error in libcrypto' "$dir/err"; then
+              echo '::error::SSH authentication failed'; exit 1
+            fi
+            echo "Attempt $attempt returned $rc"
+            if (( attempt == 2 || (rc != 124 && rc != 255) )); then
+              echo '::error::No validated PBS report'; exit 1
+            fi
+            sleep 25
+          done
+          rm -f -- "$dir/key"
+          sed -n '/^PBS-START$/,/^PBS-END$/p' "$dir/report" > "$dir/pbs"
+          grep -qx 'PBS-END' "$dir/pbs" && test "$(head -n 1 "$dir/pbs")" = PBS-START || { echo '::error::Incomplete response'; exit 1; }
+          { printf '%s %s %s\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"; cat "$dir/pbs"; } |
+            openssl cms -encrypt -binary -aes-256-gcm -outform DER -out "$dir/out.cms" \
+            -recip "$RUNNER_TEMP/recipient.pem" -keyopt rsa_padding_mode:oaep -keyopt rsa_oaep_md:sha256
+          echo 'BEGIN PBS CMS'
+          base64 -w 128 "$dir/out.cms"
+          echo 'END PBS CMS'
