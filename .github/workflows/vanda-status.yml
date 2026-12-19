@@ -1,4 +1,4 @@
-name: Vanda read-only status
+name: Vanda encrypted PBS snapshot
 on:
   push:
     branches: [codex/vanda-status]
@@ -24,6 +24,9 @@ jobs:
           gh api -H 'Accept: application/vnd.github.raw+json' \
             "repos/$GITHUB_REPOSITORY/contents/tools/vanda-status/recipient.pem?ref=$GITHUB_SHA" >"$RUNNER_TEMP/recipient.pem"
           openssl x509 -in "$RUNNER_TEMP/recipient.pem" -checkend 1200 -noout
+          gh api -H 'Accept: application/vnd.github.raw+json' \
+            "repos/$GITHUB_REPOSITORY/contents/tools/vanda-status/snapshot.py?ref=$GITHUB_SHA" >"$RUNNER_TEMP/snapshot.py"
+          echo "9899adc5f33c32ffe1f3a6b8cdaba57b4fbb6131d1be9b4365a8a62062930ecc  $RUNNER_TEMP/snapshot.py" | sha256sum --check --status
       - name: Query own PBS queue through the pinned SSH host
         env:
           GATE: ${{ secrets.VANDA_GATE_KEY_B64 }}
@@ -56,31 +59,64 @@ jobs:
               ServerAliveCountMax 4
           EOF
           unset RELAY
-          cmd='me=$(id -un) || exit 30
-          command -v qstat >/dev/null || exit 31
-          printf "PBS-START\\n"
-          date -u "+%Y-%m-%dT%H:%M:%SZ" || exit 32
-          printf "%s\\n" "$me"
-          qstat -u "$me" || exit 33
-          printf "PBS-END\\n"'
+          # No dispatch inputs, remote file writes, arbitrary commands, or public output.
+          cmd='command -v python3 >/dev/null || exit 35; echo PBS-START; python3 -I -B - || exit $?; echo PBS-END'
           for attempt in 1 2; do
             rc=0
-            timeout -k 10s 360s ssh -T -F "$dir/config" vanda "$cmd" </dev/null >"$dir/report" 2>"$dir/err" || rc=$?
+            : >"$dir/client"
+            timeout -k 10s 360s ssh -T -v -E "$dir/client" -F "$dir/config" vanda "$cmd" \
+              <"$RUNNER_TEMP/snapshot.py" >"$dir/report" 2>"$dir/err" || rc=$?
             if (( rc == 0 )); then break; fi
-            if grep -Eqi 'host key verification failed|host identification has changed' "$dir/err"; then
-              echo '::error::SSH host identity mismatch'; exit 1
-            elif grep -Eqi 'Permission denied|invalid format|error in libcrypto' "$dir/err"; then
-              echo '::error::SSH authentication failed'; exit 1
+            phase="relay"
+            if grep -q 'Authenticated to ' "$dir/client"; then
+              phase="downstream after relay authentication"
             fi
-            echo "Attempt $attempt returned $rc"
+            cat "$dir/client" >> "$dir/err"
+            if grep -Eqi 'host key verification failed|host identification has changed' "$dir/err"; then
+              echo "::error::Host key verification failed ($phase)"; exit 1
+            elif grep -Eqi 'Permission denied|invalid format|error in libcrypto' "$dir/err"; then
+              echo "::error::Authentication rejected ($phase)"; exit 1
+            fi
+            reason="connection interrupted"
+            case "$rc" in
+              31) reason="PBS client unavailable" ;;
+              33) reason="PBS query failed or timed out" ;;
+              34) reason="unrecognized PBS response" ;;
+              35) reason="Python unavailable" ;;
+              124|137) reason="timeout" ;;
+              255)
+                if grep -qi 'connection refused' "$dir/err"; then reason="connection refused"
+                elif grep -Eqi 'timed out|timeout' "$dir/err"; then reason="timeout"
+                elif grep -qi 'could not resolve' "$dir/err"; then reason="name lookup failed"
+                fi ;;
+              *) reason="remote check failed" ;;
+            esac
+            echo "Attempt $attempt, $phase, $reason (exit $rc)"
             if (( attempt == 2 || (rc != 124 && rc != 255) )); then
-              echo '::error::No validated PBS report'; exit 1
+              echo "::error::$phase, $reason. PBS state unknown."; exit 1
             fi
             sleep 25
           done
           rm -f -- "$dir/key"
-          sed -n '/^PBS-START$/,/^PBS-END$/p' "$dir/report" > "$dir/pbs"
-          grep -qx 'PBS-END' "$dir/pbs" && test "$(head -n 1 "$dir/pbs")" = PBS-START || { echo '::error::Incomplete response'; exit 1; }
+          python3 - "$dir/report" "$dir/pbs" <<'PYTHON'
+          import datetime, json, pathlib, sys
+          try:
+              lines = pathlib.Path(sys.argv[1]).read_bytes().splitlines()
+              if lines.count(b'PBS-START') != 1 or lines.count(b'PBS-END') != 1:
+                  raise ValueError()
+              i = lines.index(b'PBS-START')
+              if lines.index(b'PBS-END') != i + 2 or len(lines[i+1]) > 500000:
+                  raise ValueError()
+              doc = json.loads(lines[i+1])
+              if doc['version'] != 1 or not doc['user'] or not isinstance(doc['jobs'], list):
+                  raise ValueError()
+              stamp = datetime.datetime.strptime(doc['utc'], '%Y-%m-%dT%H:%M:%SZ').replace(tzinfo=datetime.timezone.utc)
+              if abs((datetime.datetime.now(datetime.timezone.utc) - stamp).total_seconds()) > 600:
+                  raise ValueError()
+              pathlib.Path(sys.argv[2]).write_bytes(lines[i+1])
+          except Exception:
+              sys.exit('::error::Missing, stale or invalid PBS response. No status inferred.')
+          PYTHON
           { printf '%s %s %s\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"; cat "$dir/pbs"; } |
             openssl cms -encrypt -binary -aes-256-gcm -outform DER -out "$dir/out.cms" \
             -recip "$RUNNER_TEMP/recipient.pem" -keyopt rsa_padding_mode:oaep -keyopt rsa_oaep_md:sha256
