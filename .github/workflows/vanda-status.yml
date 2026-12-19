@@ -52,10 +52,15 @@ jobs:
           # Only query the connected account. Keep all command output off the public log.
           cmd='command -v qstat >/dev/null || exit 42; qstat -u "$(id -un)" >/dev/null || exit 43; printf "%s\n" PBS_READ_OK'
           rc=0
-          timeout 360s ssh -n -T -F "$work/config" vanda "$cmd" >"$work/out" 2>"$work/err" || rc=$?
+          timeout -k 10s 360s ssh -v -E "$work/client" -n -T -F "$work/config" vanda "$cmd" >"$work/out" 2>"$work/err" || rc=$?
+          if grep -q 'Authenticated to ' "$work/client"; then echo 'First hop authenticated.'
+          elif grep -qi 'connection established' "$work/client"; then echo 'First hop accepted TCP only.'
+          else echo 'First hop did not connect.'; fi
           if [[ "$rc" != 0 ]]; then
+            cat "$work/client" >> "$work/err"
             if grep -Eqi 'host key verification failed|identification has changed' "$work/err"; then reason='Host key mismatch'
             elif grep -qi 'Permission denied' "$work/err"; then reason='Authentication rejected'
+            elif grep -qi 'connection refused' "$work/err" && grep -q 'Authenticated to ' "$work/client"; then reason='Downstream connection refused after authentication'
             elif grep -qi 'connection refused' "$work/err"; then reason='Connection refused'
             elif grep -Eqi 'timed out|timeout' "$work/err" || [[ "$rc" == 124 ]]; then reason='Connection or read timed out'
             elif [[ "$rc" == 42 ]]; then reason='PBS command unavailable on destination'
