@@ -1,0 +1,68 @@
+name: Vanda read-only status
+on:
+  push:
+    branches: [monitor/vanda-readonly]
+    paths:
+      - .github/workflows/vanda-status.yml
+      - .github/vanda/refresh.txt
+permissions: {}
+concurrency:
+  group: vanda-readonly
+  cancel-in-progress: false
+jobs:
+  status:
+    if: github.repository == 'stloendays/Computational-Chemistry' && github.actor == github.repository_owner && github.triggering_actor == github.repository_owner
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment: VANDA_GATE_KEY_B64
+    steps:
+      - name: Verify relay and read PBS
+        shell: bash
+        env:
+          RELAY: ${{ secrets.VANDA_RELAY_HOST }}
+          KEY_B64: ${{ secrets.VANDA_GATE_KEY_B64 }}
+        run: |
+          set -euo pipefail
+          umask 077
+          work=$(mktemp -d)
+          trap 'rm -rf -- "$work"' EXIT
+          if [[ -z "$KEY_B64" || -z "$RELAY" ]]; then echo "::error::Missing relay environment settings"; exit 11; fi
+          if [[ ! "$RELAY" =~ ^[A-Za-z0-9][A-Za-z0-9.-]*$ ]]; then echo "::error::Invalid host setting"; exit 12; fi
+          if ! printf %s "$KEY_B64" | tr -d ' \r\n' | base64 -d >"$work/identity" 2>/dev/null; then echo "::error::Invalid relay configuration"; exit 13; fi
+          unset KEY_B64
+          printf '%s ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINisKMYS44D2JChDs+NfvPxDBfunLT/ehNgQD4dqiXvR\n' "$RELAY" > "$work/hosts"
+          cat > "$work/config" <<EOF
+          Host vanda
+              HostName $RELAY
+              User cloud
+              IdentityFile $work/identity
+              IdentitiesOnly yes
+              UserKnownHostsFile $work/hosts
+              GlobalKnownHostsFile /dev/null
+              BatchMode yes
+              StrictHostKeyChecking yes
+              ConnectTimeout 35
+              ForwardAgent no
+              ClearAllForwardings yes
+              GSSAPIAuthentication no
+              ServerAliveInterval 45
+              ServerAliveCountMax 3
+          EOF
+          unset RELAY
+          # Only query the connected account. Keep all command output off the public log.
+          cmd='command -v qstat >/dev/null || exit 42; qstat -u "$(id -un)" >/dev/null || exit 43; printf "%s\n" PBS_READ_OK'
+          rc=0
+          timeout 360s ssh -n -T -F "$work/config" vanda "$cmd" >"$work/out" 2>"$work/err" || rc=$?
+          if [[ "$rc" != 0 ]]; then
+            if grep -Eqi 'host key verification failed|identification has changed' "$work/err"; then reason='Host key mismatch'
+            elif grep -qi 'Permission denied' "$work/err"; then reason='Authentication rejected'
+            elif grep -qi 'connection refused' "$work/err"; then reason='Connection refused'
+            elif grep -Eqi 'timed out|timeout' "$work/err" || [[ "$rc" == 124 ]]; then reason='Connection or read timed out'
+            elif [[ "$rc" == 42 ]]; then reason='PBS command unavailable on destination'
+            elif [[ "$rc" == 43 ]]; then reason='PBS read failed'
+            else reason='Remote check failed'; fi
+            echo "::error::$reason (exit $rc)"
+            exit 1
+          fi
+          grep -qx PBS_READ_OK "$work/out" || { echo "::error::Missing PBS confirmation"; exit 1; }
+          echo 'Authenticated read-only PBS check passed.'
