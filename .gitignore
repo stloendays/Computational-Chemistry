@@ -1,0 +1,26 @@
+# Enforce the README policy: large VASP binaries/outputs are never committed.
+# The licensed PAW set is assembled on the cluster from POTCAR.spec.
+POTCAR
+WAVECAR
+CHGCAR
+CHG
+AECCAR[0-9]
+LOCPOT
+ELFCAR
+PROCAR
+DOSCAR
+EIGENVAL
+OUTCAR
+vasprun.xml
+WAVEDER
+vaspout.h5
+
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+~$*
