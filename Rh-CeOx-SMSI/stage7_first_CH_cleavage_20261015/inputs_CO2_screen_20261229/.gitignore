@@ -1,0 +1,13 @@
+POTCAR
+WAVECAR*
+CHGCAR*
+CHG
+OSZICAR*
+OUTCAR*
+CONTCAR
+INCAR
+vasp*.out
+*.xml
+job.id
+results.csv
+__pycache__/

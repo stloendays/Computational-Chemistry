@@ -1,5 +1,11 @@
 # Stage 7 — first C–H cleavage of CH₄ on four models (supervisor plan 2026-10-15)
 
+**2026-12-29 · [CO₂ adsorption screening on A0, B11 and C0](inputs_CO2_screen_20261229/README.md)**
+
+The next step tests whether CO₂ dissociation can supply oxygen for carbon removal. The [input set](inputs_CO2_screen_20261229/jobs/) contains ten adsorption starts and one gas reference, prepared and checked locally. No jobs from this batch have been submitted to Vanda. The [November vacancy calculations](PLAN_20261123_layer_CO2_step.md) remain separate controls.
+
+## Earlier CH₄ work
+
 CH₄* → CH₃* + H*/OH* only. Kinetics: ordinary NEB (`LCLIMB = .FALSE.`) first, path review, CI-NEB only on
 paths that pass the review. Plan: `../weekly_plans/2026-10-15_first_CH4_cleavage_four_models_and_850C_atmospheres.md`;
 next steps: `PLAN_after_D_parent_20261025.md`. Status as of 2026-10-27.

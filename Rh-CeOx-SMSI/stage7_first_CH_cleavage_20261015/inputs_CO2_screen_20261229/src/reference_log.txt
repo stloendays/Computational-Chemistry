@@ -1,0 +1,5 @@
+Stage 7 / SUBMISSION_stage7.txt
+2026-10-29T18:23:19 [monitor] 3x3/A0_ref 验收通过（E0 -247.32376, Fmax_free 0.0105, Rh|m|max 0.01 ）
+2026-11-02T22:04:26 [monitor] 3x3/C0_ref 验收通过（E0 -285.80999, Fmax_free 0.0191, Ce³⁺ 2 ↑↑ ）
+2026-11-03T03:23:32 [monitor] 3x3/A0_ref 验收通过（E0 -247.32369, Fmax_free 0.0104, Rh|m|max 0.01 ）
+2026-11-11T06:23:24 [monitor] 3x3/B11_ref_fromB5b 验收通过（E0 -329.56571, Fmax_free 0.0146, Ce³⁺ 4 ↓↑↓↓ ）

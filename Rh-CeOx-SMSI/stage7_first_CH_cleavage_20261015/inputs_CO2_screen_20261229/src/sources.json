@@ -1,0 +1,18 @@
+{
+  "base": "https://github.com/stloendays/Computational-Chemistry/tree/main/Rh-CeOx-SMSI/stage7_first_CH_cleavage_20261015/",
+  "files": {
+    "A.vasp": "results/final_structures_3x3/A0_ref_CONTCAR",
+    "B.vasp": "inputs_CO2_step_20261123/_parents/B11_CONTCAR",
+    "C.vasp": "inputs_CO2_step_20261123/_parents/C0_CONTCAR",
+    "B17.vasp": "inputs_CO2_step_20261123/B17_CO2lin_onB11/POSCAR",
+    "B20.vasp": "inputs_CO2_step_20261123/B20_CO3_O43_onB11/POSCAR",
+    "spin": "inputs_3x3/A0_ref/INCAR_stageA_spinSP",
+    "relax": "inputs_3x3/A0_ref/INCAR_stageB_relax",
+    "slab.pbs": "inputs_3x3/C0_ref/job.pbs",
+    "gas/POSCAR": "inputs_CO2_step_20261123/G_CO2/POSCAR",
+    "gas/INCAR_stageB_relax": "inputs_CO2_step_20261123/G_CO2/INCAR_stageB_relax",
+    "gas/KPOINTS": "inputs_CO2_step_20261123/G_CO2/KPOINTS",
+    "gas/job.pbs": "inputs_CO2_step_20261123/G_CO2/job.pbs",
+    "gas/POTCAR.spec": "inputs_CO2_step_20261123/G_CO2/POTCAR.spec"
+  }
+}
